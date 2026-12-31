@@ -1,0 +1,22 @@
+{
+ "facts": {
+  "test": 56744,
+  "frauds": 74,
+  "alarms": 63,
+  "caught": 56,
+  "false": 7,
+  "missed": 18,
+  "base_caught": 1,
+  "base_caught_1000": 46,
+  "amount_caught": 0,
+  "ap": 80.30133491612041,
+  "base_ap": 5.830393449255031,
+  "money": 5089.4,
+  "money_all": 7727.67,
+  "rows": 283726,
+  "all_frauds": 473,
+  "train": 170236,
+  "val": 56746
+ },
+ "level": 0.2472123767320002
+}

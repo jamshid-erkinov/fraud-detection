@@ -1,0 +1,41 @@
+const TEXT = {
+en: {
+  title: "Card fraud", head: "Is this payment a fraud?", close: "Close", more: "Details", tap: "Real card payments. Tap one to check it:", next: "Show other payments", payment: "Card payment",
+  blocked: "Blocked", passed: "Let through",
+  truth_blocked_fraud: "Right: it was a stolen card.", truth_blocked_fine: "Mistake: the owner was paying.", truth_passed_fine: "Right: the owner was paying.", truth_passed_fraud: "Mistake: it was a fraud.",
+  line: "LightGBM, tested on {test} later payments: blocked {alarms}, of them {caught} real frauds and {false} mistakes. {missed} frauds got through.",
+  notes: [
+    ["The problem", "<p>Fraud is rare: here 1 payment in 600. If you call every payment honest, you are right 99.8% of the time and useless. The bank needs a short list: block these, and almost nobody honest.</p>"],
+    ["Data", "<p><a href='https://www.openml.org/d/1597'>Credit Card Fraud Detection</a>, ULB and Worldline, open licence ODbL: {rows} real payments with European cards during two days in September 2013, {all_frauds} of them fraud. 1,081 exact copies were removed.</p><p>To protect customers the bank replaced its 28 measurements with nameless numbers. That is why you cannot type in a payment of your own here and why the model cannot explain its reason in words. The payments in the list are real ones the model never saw. I put more frauds among them than in life, or you would tap for hours.</p>"],
+    ["How it works", "<p>Two models. <b>Isolation Forest</b> has no answers to learn from: it only looks for unusual payments. <b>LightGBM</b>, 400 small trees, learns from past frauds.</p><p>The data is split by time. The first {train} payments teach, the next {val} set the alarm level, the last {test} are the test. A random split would let the model learn from the future.</p>"],
+    ["Results", "<table><tr><th>With {alarms} alarms</th><th>Frauds caught, of {frauds}</th></tr><tr><td>Block the largest amounts</td><td>{amount_caught}</td></tr><tr><td>Isolation Forest</td><td>{base_caught}</td></tr><tr><td>LightGBM</td><td>{caught}</td></tr></table><p>Isolation Forest is not useless: with 1,000 alarms it finds {base_caught_1000}. But an unusual payment is usually just an unusual payment. Known examples of fraud are worth far more.</p><p>LightGBM stopped €{money} of the €{money_all} the thieves tried to take.</p>"],
+    ["Mistakes and limits", "<ul><li>{missed} frauds got through. Most of them look exactly like ordinary payments.</li><li>Only {frauds} frauds in the test, so the numbers could move by several frauds in another week.</li><li>Two days in 2013. Thieves change their methods, and a real system must be retrained all the time.</li></ul>"],
+  ],
+},
+ru: {
+  title: "Мошенничество с картами", head: "Это мошенник или владелец?", close: "Закрыть", more: "Подробнее", tap: "Настоящие платежи по картам. Нажмите на любой:", next: "Показать другие", payment: "Платёж картой",
+  blocked: "Заблокирован", passed: "Пропущен",
+  truth_blocked_fraud: "Верно: карта была украдена.", truth_blocked_fine: "Ошибка: платил сам владелец.", truth_passed_fine: "Верно: платил сам владелец.", truth_passed_fraud: "Ошибка: это был мошенник.",
+  line: "LightGBM, проверка на {test} следующих платежах: заблокировано {alarms}, из них {caught} мошенников и {false} ошибок. Прошли {missed} мошенников.",
+  notes: [
+    ["Задача", "<p>Мошенники редки: здесь 1 платёж из 600. Если считать все платежи честными, будешь прав в 99,8% случаев, но толку нет. Банку нужен короткий список: эти заблокировать, а честных почти не трогать.</p>"],
+    ["Данные", "<p><a href='https://www.openml.org/d/1597'>Credit Card Fraud Detection</a>, ULB и Worldline, открытая лицензия ODbL: {rows} настоящих платежей европейскими картами за два дня сентября 2013, из них {all_frauds} мошеннических. 1 081 точную копию я убрал.</p><p>Чтобы защитить клиентов, банк заменил 28 своих показателей безымянными числами. Поэтому здесь нельзя ввести свой платёж, а модель не может объяснить причину словами. Платежи в списке настоящие, модель их не видела. Мошенников среди них больше, чем в жизни, иначе пришлось бы нажимать часами.</p>"],
+    ["Как это работает", "<p>Две модели. У <b>Isolation Forest</b> нет ответов, он просто ищет необычные платежи. <b>LightGBM</b>, 400 небольших деревьев, учится на прошлых мошенниках.</p><p>Данные разделены по времени. Первые {train} платежей учат, следующие {val} задают уровень тревоги, последние {test} — тест. При случайном делении модель училась бы на будущем.</p>"],
+    ["Результаты", "<table><tr><th>При {alarms} тревогах</th><th>Поймано из {frauds}</th></tr><tr><td>Блокировать самые большие суммы</td><td>{amount_caught}</td></tr><tr><td>Isolation Forest</td><td>{base_caught}</td></tr><tr><td>LightGBM</td><td>{caught}</td></tr></table><p>Isolation Forest не бесполезен: при 1 000 тревог он находит {base_caught_1000}. Но необычный платёж чаще всего просто необычный. Известные примеры мошенничества дают гораздо больше.</p><p>LightGBM остановил €{money} из €{money_all}, которые пытались украсть.</p>"],
+    ["Ошибки и границы", "<ul><li>Прошли {missed} мошеннических платежей. Почти все они выглядят как обычные.</li><li>В тесте всего {frauds} случая, поэтому на другой неделе числа могут сдвинуться на несколько случаев.</li><li>Два дня 2013 года. Мошенники меняют приёмы, и настоящую систему надо постоянно переучивать.</li></ul>"],
+  ],
+},
+uz: {
+  title: "Karta firibgarligi", head: "Bu to'lov firibgarlikmi?", close: "Yopish", more: "Batafsil ma'lumot", tap: "Haqiqiy karta to'lovlari. Birini bosing:", next: "Boshqa to'lovlar", payment: "Karta to'lovi",
+  blocked: "Bloklandi", passed: "O'tkazildi",
+  truth_blocked_fraud: "To'g'ri: karta o'g'irlangan edi.", truth_blocked_fine: "Xato: egasi o'zi to'layotgan edi.", truth_passed_fine: "To'g'ri: egasi o'zi to'lagan.", truth_passed_fraud: "Xato: bu firibgar edi.",
+  line: "LightGBM, keyingi {test} ta to'lovda sinaldi: {alarms} tasini blokladi, {caught} tasi haqiqiy firibgar, {false} tasi xato. {missed} ta firibgar o'tib ketdi.",
+  notes: [
+    ["Muammo", "<p>Firibgarlik kam uchraydi: bu yerda 600 to'lovdan 1 tasi. Hamma to'lovni halol desangiz, 99,8% to'g'ri aytasiz, lekin foydasi yo'q. Bankka qisqa ro'yxat kerak: shularni bloklash va halol odamga deyarli tegmaslik.</p>"],
+    ["Ma'lumot", "<p><a href='https://www.openml.org/d/1597'>Credit Card Fraud Detection</a>, ULB va Worldline, ochiq litsenziya ODbL: 2013-yil sentabrning ikki kunidagi Yevropa kartalari bilan {rows} ta haqiqiy to'lov, {all_frauds} tasi firibgarlik. 1 081 ta aynan nusxani olib tashladim.</p><p>Mijozlarni himoya qilish uchun bank o'zining 28 ta ko'rsatkichini nomsiz sonlarga almashtirgan. Shuning uchun bu yerda o'z to'lovingizni kirita olmaysiz va model sababini so'z bilan aytolmaydi. Ro'yxatdagi to'lovlar haqiqiy, model ularni ko'rmagan. Firibgarlarni hayotdagidan ko'proq qo'shdim, bo'lmasa soatlab bosishga to'g'ri kelardi.</p>"],
+    ["Qanday ishlaydi", "<p>Ikkita model. <b>Isolation Forest</b> da javoblar yo'q: u faqat g'ayrioddiy to'lovlarni qidiradi. <b>LightGBM</b>, 400 ta kichik daraxt, o'tgan firibgarliklardan o'rganadi.</p><p>Ma'lumot vaqt bo'yicha bo'lingan. Birinchi {train} ta to'lov o'qitadi, keyingi {val} tasi signal darajasini belgilaydi, oxirgi {test} tasi sinov. Tasodifiy bo'linsa, model kelajakdan o'rgangan bo'lardi.</p>"],
+    ["Natija", "<table><tr><th>{alarms} ta signal bilan</th><th>{frauds} tadan ushlandi</th></tr><tr><td>Eng katta summalarni bloklash</td><td>{amount_caught}</td></tr><tr><td>Isolation Forest</td><td>{base_caught}</td></tr><tr><td>LightGBM</td><td>{caught}</td></tr></table><p>Isolation Forest foydasiz emas: 1 000 ta signal bilan {base_caught_1000} tasini topadi. Lekin g'ayrioddiy to'lov ko'pincha shunchaki g'ayrioddiy. Ma'lum firibgarlik misollari ancha qimmatli.</p><p>LightGBM o'g'rilar olmoqchi bo'lgan €{money_all} dan €{money} ni to'xtatdi.</p>"],
+    ["Xatolar va chegaralar", "<ul><li>{missed} ta firibgarlik o'tib ketdi. Ularning ko'pi oddiy to'lovga aynan o'xshaydi.</li><li>Sinovda bor-yo'g'i {frauds} ta holat, boshqa haftada sonlar bir nechtaga o'zgarishi mumkin.</li><li>2013-yilning ikki kuni. O'g'rilar usulini o'zgartiradi, haqiqiy tizimni doim qayta o'qitish kerak.</li></ul>"],
+  ],
+},
+};

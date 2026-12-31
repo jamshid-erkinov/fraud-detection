@@ -1,0 +1,23 @@
+:root { --blue: #3b3bdb; --ink: #14142b; --soft: #686a80; --bad: #d91f3a; --good: #13845a; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 16px/1.4 Onest, sans-serif; color: var(--ink); background: #eef1f6; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; } :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+main { max-width: 430px; margin: 0 auto; padding: 14px 16px 24px; }
+header { display: flex; justify-content: space-between; gap: 10px; } h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } nav { flex: none; } nav button { padding: 4px 6px; font-size: .8rem; font-weight: 700; color: var(--soft); } nav button[aria-pressed=true] { color: var(--blue); }
+#card { position: relative; margin-top: 12px; border-radius: 20px; padding: 16px 18px 18px; min-height: 176px; color: #fff; background: linear-gradient(135deg, #5b5bf0, #2a2ab8 70%); transition: background .3s; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 0 12px 26px #2a2ab840; }
+#card.blocked { background: linear-gradient(135deg, #ec4b62, #b01029 75%); box-shadow: 0 12px 26px #b0102940; } #card.passed { background: linear-gradient(135deg, #2bb381, #0c6b47 75%); box-shadow: 0 12px 26px #0c6b4740; }
+.chip { position: absolute; left: 18px; top: 18px; width: 40px; height: 29px; border-radius: 6px; background: linear-gradient(90deg, transparent 48%, #0003 48% 52%, transparent 52%), linear-gradient(transparent 46%, #0003 46% 54%, transparent 54%), #f1cf7d; }
+#sum { position: absolute; right: 18px; top: 16px; font-weight: 700; font-size: 1.15rem; } #verdict { font-size: 1.9rem; font-weight: 700; line-height: 1.15; } #truth { margin-top: 4px; min-height: 1.4em; align-self: start; } #truth.wrong { background: #ffd23f; color: #14142b; font-weight: 700; padding: 1px 9px; border-radius: 7px; }
+.tap { margin: 14px 2px 6px; font-weight: 700; }
+#list { list-style: none; padding: 0; background: #fff; border-radius: 16px; overflow: hidden; }
+#list button { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 9px 14px; border-bottom: 1px solid #eef1f6; } #list [aria-pressed=true] { background: #e6e6fd; }
+#list i { width: 30px; height: 30px; border-radius: 50%; background: #e3e6ee; display: grid; place-items: center; font: 700 .95rem Onest, sans-serif; } #list .bad i { background: var(--bad); color: #fff; } #list .ok i { background: var(--good); color: #fff; } #list b { font-weight: 700; } #list small { color: var(--soft); font-size: .85rem; }
+#next { width: 100%; padding: 10px; color: var(--blue); font-weight: 700; }
+footer { font-size: .83rem; color: var(--soft); display: grid; gap: 10px; } #more { background: var(--ink); color: #fff; padding: 12px; border-radius: 14px; font-weight: 700; font-size: .96rem; }
+dialog { border: 0; border-radius: 20px; padding: 0; margin: auto; width: min(660px, 100%); max-width: 100%; max-height: 94dvh; color: var(--ink); overflow: auto; } dialog::backdrop { background: #14142bb0; }
+dialog > div { padding: 24px 20px 28px; position: relative; line-height: 1.6; } .x { position: absolute; right: 8px; top: 8px; width: 46px; height: 46px; font-size: 1.8rem; }
+h2 { font-size: 1.6rem; padding-right: 44px; } h3 { font-size: 1.1rem; color: var(--blue); margin: 20px 0 6px; } #notes p + p, #notes table + p { margin-top: 8px; } #notes ul { padding-left: 20px; } #notes li + li { margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; } td, th { padding: 7px 8px 7px 0; border-bottom: 1px solid #dde1ea; text-align: left; font-weight: 400; } td:not(:first-child), th:not(:first-child) { text-align: right; padding-right: 0; }
+.by { margin-top: 22px; font-size: .88rem; } a { color: var(--blue); }
+@media (min-width: 860px) { main { max-width: 960px; padding: 40px 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 50px; min-height: 100vh; align-content: center; } header { grid-column: 1 / -1; margin-bottom: 26px; } h1 { font-size: 2.1rem; } #card { grid-column: 1; grid-row: 2 / 5; min-height: 280px; margin: 0; align-self: start; padding: 24px; } #verdict { font-size: 2.6rem; } #card .chip { left: 24px; top: 24px; } .tap { margin-top: 0; } .tap, #list, #next { grid-column: 2; } footer { grid-column: 1; grid-row: 4 / 7; align-self: end; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
