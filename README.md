@@ -2,6 +2,8 @@
 
 A list of real card payments. Tap one: would the model block it, and was that right?
 
+<img src="docs/screenshot.jpg" width="360" alt="The app on a phone">
+
 | Tested on 56,744 later payments, 74 of them fraud | Frauds caught with 63 alarms |
 |---|---|
 | Block the largest amounts | 0 |
